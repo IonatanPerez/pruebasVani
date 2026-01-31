@@ -1,0 +1,63 @@
+# ============================================
+# Archivos ignorados por Git
+# ============================================
+
+# ----------------
+# Credenciales y entorno
+# ----------------
+.env
+.env.local
+.env.*.local
+
+# ----------------
+# WordPress - Archivos de usuarios
+# ----------------
+wp-content/uploads/
+wp-content/upgrade/
+wp-content/cache/
+wp-content/backups/
+
+# ----------------
+# WordPress - Archivos del core (si los descargas)
+# ----------------
+# wp-admin/
+# wp-includes/
+# wp-*.php
+# index.php
+# license.txt
+# readme.html
+# xmlrpc.php
+
+# ----------------
+# Logs y debug
+# ----------------
+*.log
+debug.log
+error.log
+
+# ----------------
+# Sistema operativo
+# ----------------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ----------------
+# IDEs y editores
+# ----------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ----------------
+# Dependencias (si usas herramientas JS)
+# ----------------
+node_modules/
+vendor/
+
+# ----------------
+# Docker (datos locales)
+# ----------------
+# Los volúmenes de Docker se guardan fuera del proyecto

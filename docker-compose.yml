@@ -1,0 +1,77 @@
+# Docker Compose para WordPress + MySQL + phpMyAdmin
+# Documentación: https://docs.docker.com/compose/
+
+version: '3.8'
+
+services:
+  # ============================================
+  # WORDPRESS - Tu sitio web
+  # Acceso: http://localhost:8080
+  # ============================================
+  wordpress:
+    image: wordpress:latest          # Imagen oficial de WordPress
+    container_name: wp_sitio         # Nombre del contenedor
+    restart: unless-stopped          # Se reinicia automáticamente si falla
+    ports:
+      - "8080:80"                     # Puerto local:puerto contenedor
+    environment:
+      WORDPRESS_DB_HOST: db:3306     # Conexión a MySQL
+      WORDPRESS_DB_USER: ${DB_USER}
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+      WORDPRESS_DB_NAME: ${DB_NAME}
+    volumes:
+      - ./wp-content:/var/www/html/wp-content  # Persistir temas, plugins, uploads
+    depends_on:
+      - db                            # Espera a que MySQL esté listo
+    networks:
+      - wp_network
+
+  # ============================================
+  # MYSQL - Base de datos
+  # No tiene puerto expuesto (solo acceso interno)
+  # ============================================
+  db:
+    image: mysql:8.0                  # MySQL versión 8
+    container_name: wp_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql        # Persistir datos de la BD
+    networks:
+      - wp_network
+
+  # ============================================
+  # PHPMYADMIN - Administrador de base de datos
+  # Acceso: http://localhost:8081
+  # ============================================
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: wp_phpmyadmin
+    restart: unless-stopped
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db                    # Se conecta al servicio "db"
+      PMA_USER: ${DB_USER}
+      PMA_PASSWORD: ${DB_PASSWORD}
+    depends_on:
+      - db
+    networks:
+      - wp_network
+
+# ============================================
+# VOLÚMENES - Datos persistentes
+# ============================================
+volumes:
+  db_data:                            # Volumen para MySQL
+
+# ============================================
+# RED - Comunicación entre contenedores
+# ============================================
+networks:
+  wp_network:
+    driver: bridge
